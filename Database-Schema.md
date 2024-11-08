@@ -3,13 +3,13 @@
 ```
 Table Users {
   id uuid [primary key]
-  firstName varchar2 [not null]
-  lastName varchar2 
-  email varchar2 [not null, unique]
+  firstName varchar [not null]
+  lastName varchar 
+  email varchar [not null, unique]
   emailVerified bool [default: false]
-  mobile varchar2 [not null, unique]
+  mobile varchar [not null, unique]
   mobileVerified bool [default: false]
-  googleId varchar2 [unique]
+  googleId varchar [unique]
   role UserRole
   lastLogout timestamp
   createdAt timestamp
@@ -19,25 +19,36 @@ Table Users {
 Table HashedPassword {
   id uuid
   userId uuid [ref: - Users.id]
-  hashedPassword varchar2
+  hashedPassword varchar
 }
 
 Enum UserRole {
-  MERCHANT_OPERATOR
-  MERCHANT_ADMIN
-  CUSTOMERs
+  CUSTOMER
   SUPER_ADMIN
 }
 
 Table Merchant {
   id uuid [primary key]
-  restaurantName varchar2
+  restaurantName varchar
   address uuid [not null, ref: - Address.id]
   owner uuid [not null, ref: > Users.id]
   type MerchantType [not null,  default: "DINE_IN"]
   isOnline bool [default: false]
   createdAt timestamp
   updatedAt timestamp
+}
+
+Table MerchantManagers {
+  id uuid [primary key]
+  userId uuid [not null, ref: - Users.id]
+  merchantId uuid [not null, ref: > Merchant.id]
+  role MechantRole
+}
+
+Enum MerchantRole {
+  MERCHANT_ADMIN
+  MERCHANT_OPERATOR
+  MERCHANT_OWNER
 }
 
 Table Timing {
@@ -67,19 +78,19 @@ Enum DayOfWeek {
 
 Table Address {
   id uuid [primary key]
-  addressLine1 varchar2 [not null]
-  addressLine2 varchar2
-  city varchar2
-  district varchar2
-  state varchar2
-  pincode varchar2(6)
+  addressLine1 varchar [not null]
+  addressLine2 varchar
+  city varchar
+  district varchar
+  state varchar
+  pincode varchar(6)
   createdAt timestamp
   updatedAt timestamp
 }
 
 Table MenuCategory{
   id uuid [primary key]
-  name varchar2 [not null]
+  name varchar [not null]
   merchantId uuid [not null, ref : > Merchant.id]
   createdAt timestamp
   updatedAt timestamp
@@ -88,12 +99,12 @@ Table MenuCategory{
 Table MenuItem {
   id uuid [primary key]
   merchantId uuid [not null, ref: > Merchant.id]
-  name varchar2 [not null]
-  description varchar2
+  name varchar [not null]
+  description varchar
   category uuid [not null, ref: > MenuCategory.id]
   tag ItemTag [not null]
   price float [not null]
-  imageUrl varchar2
+  imageUrl varchar
   createdAt timestamp
   updatedAt timestamp
 }
@@ -144,7 +155,7 @@ Table OrderItem {
   id uuid [primary key]
   itemId uuid [not null, ref: > MenuItem.id]
   orderId uuid [not null, ref: > Order.id]
-  instruction varchar2 
+  instruction varchar 
   quantity int
   amount float
   status OrderItemStatus [default: 'PREPARING']
@@ -162,5 +173,4 @@ Enum OrderItemStatus {
   SERVED
 }
 ```
-![Why to wait - Database Schema](https://github.com/user-attachments/assets/ddc10666-cbbb-48dd-a889-6af331d6feec)
-
+![Why to wait - Database Schema](https://github.com/user-attachments/assets/10d779ff-6a3d-428b-b01d-76fb057f271e)
