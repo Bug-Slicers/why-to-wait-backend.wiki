@@ -120,7 +120,7 @@ Enum ItemTag {
   JAIN
 }
 
-Table Table {
+Table MerchantTable {
   id uuid [primary key]
   merchantId uuid [not null, ref: > Merchant.id]
   tableNumber int [not null]
@@ -134,7 +134,7 @@ Table Table {
 
 Table QrCode {
   id uuid [primary key]
-  tableId uuid [ref: - Table.id]
+  tableId uuid [ref: - MerchantTable.id]
   merchantId uuid [not null, ref: > Merchant.id]
   createdAt timestamp
   updatedAt timestamp
@@ -144,7 +144,7 @@ Table Order {
   id uuid [primary key]
   token integer
   merchantId uuid [not null, ref: > Merchant.id]
-  tableId uuid [ref: > Table.id]
+  tableId uuid [ref: > MerchantTable.id]
   status OrderStatus [default: 'ACCEPTED']
   totalAmout float
   createdAt timestamp
@@ -173,4 +173,4 @@ Enum OrderItemStatus {
   SERVED
 }
 ```
-![Why to wait - Database Schema](https://github.com/user-attachments/assets/10d779ff-6a3d-428b-b01d-76fb057f271e)
+![Why to wait - Database Schema](https://github.com/user-attachments/assets/0caa3529-fb95-4656-8338-2ccfb04fbc36)
