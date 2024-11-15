@@ -6,9 +6,9 @@ Table users {
   first_name varchar [not null]
   last_name varchar 
   email varchar [not null, unique]
-  email_verified bool [default: false]
+  email_verified bool [not null, default: false]
   mobile varchar [not null, unique]
-  mobile_verified bool [default: false]
+  mobile_verified bool [not null, default: false]
   google_id varchar [unique]
   role user_role
   last_logout timestamp
@@ -33,7 +33,7 @@ Table merchant {
   address uuid [not null, ref: - address.id]
   owner uuid [not null, ref: > users.id]
   type merchant_type [not null, default: "DINE_IN"]
-  is_online bool [default: false]
+  is_online bool [not null, default: false]
   created_at timestamp
   updated_at timestamp
 }
@@ -57,7 +57,7 @@ Table timing {
   day_of_week day_of_week [not null]
   open_time time
   close_time time
-  is_closed bool [default: false]
+  is_closed bool [not null, default: false]
   created_at timestamp
   updated_at timestamp
 
@@ -145,7 +145,7 @@ Table order {
   token integer
   merchant_id uuid [not null, ref: > merchant.id]
   table_id uuid [ref: > merchant_table.id]
-  status order_status [default: 'ACCEPTED']
+  status order_status [not null, default: 'ACCEPTED']
   total_amount float
   created_at timestamp
   updated_at timestamp
@@ -158,7 +158,7 @@ Table order_item {
   instruction varchar 
   quantity int
   amount float
-  status order_item_status [default: 'PREPARING']
+  status order_item_status [not null, default: 'PREPARING']
   created_at timestamp
 }
 
@@ -173,4 +173,5 @@ Enum order_item_status {
   SERVED
 }
 ```
-![Why to wait - Database Schema](https://github.com/user-attachments/assets/3edfb983-536a-46b0-943f-a9cd57102bd7)
+
+![Why to wait - Database Schema](https://github.com/user-attachments/assets/f604e57c-5da5-4ab8-b50a-e7548e6937b9)
