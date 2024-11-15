@@ -1,72 +1,72 @@
 # Database Schema
 
 ```
-Table Users {
+Table users {
   id uuid [primary key]
-  firstName varchar [not null]
-  lastName varchar 
+  first_name varchar [not null]
+  last_name varchar 
   email varchar [not null, unique]
-  emailVerified bool [default: false]
+  email_verified bool [default: false]
   mobile varchar [not null, unique]
-  mobileVerified bool [default: false]
-  googleId varchar [unique]
-  role UserRole
-  lastLogout timestamp
-  createdAt timestamp
-  updatedAt timestamp
+  mobile_verified bool [default: false]
+  google_id varchar [unique]
+  role user_role
+  last_logout timestamp
+  created_at timestamp
+  updated_at timestamp
 }
 
-Table HashedPassword {
+Table hashed_password {
   id uuid
-  userId uuid [ref: - Users.id]
-  hashedPassword varchar
+  user_id uuid [ref: - users.id]
+  hashed_password varchar
 }
 
-Enum UserRole {
+Enum user_role {
   CUSTOMER
   SUPER_ADMIN
 }
 
-Table Merchant {
+Table merchant {
   id uuid [primary key]
-  restaurantName varchar
-  address uuid [not null, ref: - Address.id]
-  owner uuid [not null, ref: > Users.id]
-  type MerchantType [not null,  default: "DINE_IN"]
-  isOnline bool [default: false]
-  createdAt timestamp
-  updatedAt timestamp
+  restaurant_name varchar
+  address uuid [not null, ref: - address.id]
+  owner uuid [not null, ref: > users.id]
+  type merchant_type [not null, default: "DINE_IN"]
+  is_online bool [default: false]
+  created_at timestamp
+  updated_at timestamp
 }
 
-Table MerchantManagers {
+Table merchant_managers {
   id uuid [primary key]
-  userId uuid [not null, ref: - Users.id]
-  merchantId uuid [not null, ref: > Merchant.id]
-  role MechantRole
+  user_id uuid [not null, ref: - users.id]
+  merchant_id uuid [not null, ref: > merchant.id]
+  role merchant_role
 }
 
-Enum MerchantRole {
+Enum merchant_role {
   MERCHANT_ADMIN
   MERCHANT_OPERATOR
   MERCHANT_OWNER
 }
 
-Table Timing {
+Table timing {
   id uuid [primary key]
-  merchantId uuid [not null, ref: > Merchant.id]
-  dayOfWeek DayOfWeek [not null]
-  openTime time
-  closeTime time
-  isClosed bool [default: false]
-  createdAt timestamp
-  updatedAt timestamp
+  merchant_id uuid [not null, ref: > merchant.id]
+  day_of_week day_of_week [not null]
+  open_time time
+  close_time time
+  is_closed bool [default: false]
+  created_at timestamp
+  updated_at timestamp
 
   indexes {
-    (merchantId, dayOfWeek) [unique]
+    (merchant_id, day_of_week) [unique]
   }
 }
 
-Enum DayOfWeek {
+Enum day_of_week {
   MONDAY
   TUESDAY
   WEDNESDAY
@@ -76,101 +76,101 @@ Enum DayOfWeek {
   SUNDAY
 }
 
-Table Address {
+Table address {
   id uuid [primary key]
-  addressLine1 varchar [not null]
-  addressLine2 varchar
+  address_line1 varchar [not null]
+  address_line2 varchar
   city varchar
   district varchar
   state varchar
   pincode varchar(6)
-  createdAt timestamp
-  updatedAt timestamp
+  created_at timestamp
+  updated_at timestamp
 }
 
-Table MenuCategory{
+Table menu_category {
   id uuid [primary key]
   name varchar [not null]
-  merchantId uuid [not null, ref : > Merchant.id]
-  createdAt timestamp
-  updatedAt timestamp
+  merchant_id uuid [not null, ref : > merchant.id]
+  created_at timestamp
+  updated_at timestamp
 }
 
-Table MenuItem {
+Table menu_item {
   id uuid [primary key]
-  merchantId uuid [not null, ref: > Merchant.id]
+  merchant_id uuid [not null, ref: > merchant.id]
   name varchar [not null]
   description varchar
-  category uuid [not null, ref: > MenuCategory.id]
-  tag ItemTag [not null]
+  category uuid [not null, ref: > menu_category.id]
+  tag item_tag [not null]
   price float [not null]
-  imageUrl varchar
-  createdAt timestamp
-  updatedAt timestamp
+  image_url varchar
+  created_at timestamp
+  updated_at timestamp
 }
 
-Enum MerchantType{
+Enum merchant_type {
   DINE_IN
   TAKE_AWAY
 }
 
-Enum ItemTag {
+Enum item_tag {
   VEG
   NONVEG
   JAIN
 }
 
-Table MerchantTable {
+Table merchant_table {
   id uuid [primary key]
-  merchantId uuid [not null, ref: > Merchant.id]
-  tableNumber int [not null]
-  createdAt timestamp
-  updatedAt timestamp
+  merchant_id uuid [not null, ref: > merchant.id]
+  table_number int [not null]
+  created_at timestamp
+  updated_at timestamp
 
   indexes {
-    (merchantId, tableNumber) [unique]
+    (merchant_id, table_number) [unique]
   }
 }
 
-Table QrCode {
+Table qr_code {
   id uuid [primary key]
-  tableId uuid [ref: - MerchantTable.id]
-  merchantId uuid [not null, ref: > Merchant.id]
-  createdAt timestamp
-  updatedAt timestamp
+  table_id uuid [ref: - merchant_table.id]
+  merchant_id uuid [not null, ref: > merchant.id]
+  created_at timestamp
+  updated_at timestamp
 }
 
-Table Order {
+Table order {
   id uuid [primary key]
   token integer
-  merchantId uuid [not null, ref: > Merchant.id]
-  tableId uuid [ref: > MerchantTable.id]
-  status OrderStatus [default: 'ACCEPTED']
-  totalAmout float
-  createdAt timestamp
-  updatedAt timestamp
+  merchant_id uuid [not null, ref: > merchant.id]
+  table_id uuid [ref: > merchant_table.id]
+  status order_status [default: 'ACCEPTED']
+  total_amount float
+  created_at timestamp
+  updated_at timestamp
 }
 
-Table OrderItem {
+Table order_item {
   id uuid [primary key]
-  itemId uuid [not null, ref: > MenuItem.id]
-  orderId uuid [not null, ref: > Order.id]
+  item_id uuid [not null, ref: > menu_item.id]
+  order_id uuid [not null, ref: > order.id]
   instruction varchar 
   quantity int
   amount float
-  status OrderItemStatus [default: 'PREPARING']
-  createdAt timestamp
+  status order_item_status [default: 'PREPARING']
+  created_at timestamp
 }
 
-Enum OrderStatus{
+Enum order_status {
   ACCEPTED
   PREPARING
   COMPLETED
 }
 
-Enum OrderItemStatus {
+Enum order_item_status {
   PREPARING
   SERVED
 }
 ```
-![Why to wait - Database Schema](https://github.com/user-attachments/assets/0caa3529-fb95-4656-8338-2ccfb04fbc36)
+![Why to wait - Database Schema](https://github.com/user-attachments/assets/3edfb983-536a-46b0-943f-a9cd57102bd7)
