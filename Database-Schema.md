@@ -104,7 +104,7 @@ Table menu_item {
   category uuid [not null, ref: > menu_category.id]
   tag item_tag [not null]
   price float [not null]
-  is_available boolean [not null, default: false]
+  is_available boolean [not null, default: true]
   image_url varchar
   created_at timestamp
   updated_at timestamp
@@ -175,4 +175,4 @@ Enum order_item_status {
 }
 ```
 
-![Why to wait - Database Schema](https://github.com/user-attachments/assets/bbe8f6ba-12a3-4342-99dd-a1d4030de4ae)
+![Why to wait - Database Schema](https://github.com/user-attachments/assets/0e9ab2b1-4399-44f5-bfea-d0978903d174)
